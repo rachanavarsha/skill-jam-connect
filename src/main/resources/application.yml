@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: skill-jam-connect
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sjcdb}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:sjc}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+server:
+  port: 8080
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  sqs:
+    notification-queue: ${SQS_QUEUE_URL}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
